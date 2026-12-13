@@ -2308,6 +2308,7 @@ body.tier-jump #tier-glow {
 .opt-label { flex: 0 0 6.6em; font: 800 19px/1.1 'Fredoka', var(--font-game), sans-serif; letter-spacing: .04em; }
 .opt-row input[type="range"] { flex: 1; min-width: 0; height: 30px; accent-color: #4aa8e8; cursor: pointer; touch-action: pan-y; }
 .opt-val { flex: 0 0 3em; text-align: right; font: 800 16px/1 'Fredoka', var(--font-game), sans-serif; }
+#opt-offset-v { flex-basis: 4.6em; white-space: nowrap; }
 .opt-toggle {
   margin-left: auto; min-width: 88px; padding: .45em 1em;
   font: 800 17px/1 'Fredoka', var(--font-game), sans-serif; letter-spacing: .08em;

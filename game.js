@@ -5722,6 +5722,7 @@ optionEl.innerHTML = `
       <input id="opt-offset" type="range" min="${OFFSET_MIN}" max="${OFFSET_MAX}" step="${OFFSET_STEP}">
       <output class="opt-val" id="opt-offset-v"></output>
     </div>
+    <div class="opt-hint">Using Bluetooth earphones? Try +150 to +250. Song sounds too late? Increase it. Song sounds too early? Decrease it.</div>
     <div class="opt-row" id="opt-vib-row">
       <span class="opt-label">Vibration</span>
       <button type="button" class="opt-toggle" id="opt-vib" role="switch"></button>
@@ -5759,7 +5760,7 @@ const optVib = optionEl.querySelector('#opt-vib'), optGfx = optionEl.querySelect
 const optSpeed = optionEl.querySelector('#opt-speed'), optSpeedV = optionEl.querySelector('#opt-speed-v');
 const optExtra = optionEl.querySelector('#opt-extra'), optExtraV = optionEl.querySelector('#opt-extra-v'), optExtraRow = optionEl.querySelector('#opt-extra-row');
 const optOffset = optionEl.querySelector('#opt-offset'), optOffsetV = optionEl.querySelector('#opt-offset-v');
-const offsetText = (v) => (v > 0 ? '+' : '') + v;
+const offsetText = (v) => (v > 0 ? '+' : '') + v + ' ms';
 const speedDemo = optionEl.querySelector('#opt-speed-demo'), speedDemoNotes = speedDemo.querySelectorAll('.osd-note');
 const optKeyBtns = Array.from(optionEl.querySelectorAll('.opt-key'));
 const optKeysMsg = optionEl.querySelector('#opt-keys-msg'), optKeysReset = optionEl.querySelector('#opt-keys-reset');
