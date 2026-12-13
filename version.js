@@ -1,1 +1,1 @@
-window.GAME_VERSION = 93
+window.GAME_VERSION = 94

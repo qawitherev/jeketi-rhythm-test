@@ -8,6 +8,9 @@
   var LS_NAME = 'jeketi.lb.name';
   var LS_SESSION = 'jeketi.lb.session';
   var LS_MINE = 'jeketi.lb.mine.';
+  var LS_CLAIM = 'jeketi.lb.claimed';
+  var CLAIM_GAP = 300000;
+  var firstClaim = true;
   var API = SUPABASE_URL.replace(/\/+$/, '');
   var configured = SUPABASE_URL.indexOf('YOUR') === -1 && SUPABASE_KEY.indexOf('YOUR') === -1;
 
@@ -78,17 +81,30 @@
     return attempt(false);
   }
 
+  var BOARD_TTL = 600000;
+  var OPEN_TTL = 1200000;
+  var boardCache = {};
+  var openCache = null;
+
   function fetchBoard(songId) {
+    var c = boardCache[songId];
+    if (c && Date.now() - c.t < BOARD_TTL) return Promise.resolve(c.rows);
     var url = API + '/rest/v1/leaderboard_public?select=player_name,score&song_id=eq.' + encodeURIComponent(songId) +
       '&order=score.desc,created_at.asc&limit=10';
-    return req(url, { headers: { 'apikey': SUPABASE_KEY } });
+    return req(url, { headers: { 'apikey': SUPABASE_KEY } }).then(function (rows) {
+      boardCache[songId] = { t: Date.now(), rows: rows };
+      return rows;
+    });
   }
 
   function checkOpen() {
+    if (openCache && Date.now() - openCache.t < OPEN_TTL) return Promise.resolve(openCache.v);
     return req(API + '/rest/v1/lb_config?select=open&id=eq.1', {
       headers: { 'apikey': SUPABASE_KEY }, cache: 'no-store'
     }).then(function (r) {
-      return !(r && r[0] && r[0].open === false);
+      var v = !(r && r[0] && r[0].open === false);
+      openCache = { t: Date.now(), v: v };
+      return v;
     }).catch(function () { return true; });
   }
 
@@ -247,6 +263,7 @@
       try { localStorage.setItem(LS_NAME, name); } catch (e) {  }
       if (updated) { try { localStorage.setItem(LS_MINE + r.song.id, JSON.stringify({ name: name, score: r.score })); } catch (e) {  } }
       r.sent = true;
+      delete boardCache[r.song.id];
       if (run === r) { submitBtn.textContent = (r.song.words && r.song.words.lbDone) || 'SUBMITTED ✓'; submitBtn.disabled = true; }
       closeName();
       openBoard(r.song, updated ? '' : 'Your higher score from this device is already on the board.');
@@ -313,6 +330,14 @@
 
   function claimGifts() {
     if (!configured || !loadSession()) return Promise.resolve({ points: 0, messages: [] });
+    var first = firstClaim;
+    firstClaim = false;
+    if (!first) {
+      var last = 0;
+      try { last = Number(localStorage.getItem(LS_CLAIM)) || 0; } catch (e) {  }
+      if (Date.now() - last < CLAIM_GAP) return Promise.resolve({ points: 0, messages: [] });
+    }
+    try { localStorage.setItem(LS_CLAIM, String(Date.now())); } catch (e) {  }
     return getToken().then(function (token) {
       var h = { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token };
       return req(API + '/rest/v1/rpc/claim_gifts', { method: 'POST', headers: h, body: '{}' });
@@ -320,7 +345,10 @@
       if (typeof r === 'number') return { points: r, messages: [] };
       if (r && typeof r.points === 'number') return { points: r.points, messages: r.messages || [] };
       return { points: 0, messages: [] };
-    }).catch(function () { return { points: 0, messages: [] }; });
+    }).catch(function () {
+      try { localStorage.removeItem(LS_CLAIM); } catch (e) {  }
+      return { points: 0, messages: [] };
+    });
   }
 
   window.Leaderboard = {
