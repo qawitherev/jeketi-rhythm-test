@@ -1,8 +1,8 @@
 (function () {
   'use strict';
 
-  var SUPABASE_URL = 'https://gpbffmigrfacgwdjcqhj.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_sAuwhgZR34XPG--2Pk6uvw_A6kpAmVR';
+  var SUPABASE_URL = 'YOUR_SUPABASE_URL';
+  var SUPABASE_KEY = 'YOUR_SUPABASE_KEY';
 
   var NAME_RE = /^[A-Za-z0-9]{1,10}$/;
   var LS_NAME = 'jeketi.lb.name';
