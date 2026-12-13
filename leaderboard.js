@@ -83,6 +83,7 @@
 
   var BOARD_TTL = 600000;
   var OPEN_TTL = 1200000;
+  var CLOSED_NOTE = 'Leaderboard is closed - final results';
   var boardCache = {};
   var openCache = null;
 
@@ -213,9 +214,10 @@
     var tok = ++lbToken;
     checkOpen().then(function (open) {
       if (tok !== lbToken) return;
-      if (!open) { showMsg('The leaderboard is closed for now.\nCheck back soon!'); return; }
       return fetchBoard(song.id).then(function (rows) {
-        if (tok === lbToken) renderBoard(rows, song.id, song);
+        if (tok !== lbToken) return;
+        if (!open && !extra) lbExtraEl.textContent = CLOSED_NOTE;
+        renderBoard(rows, song.id, song);
       });
     }).catch(function () {
       if (tok === lbToken) showMsg("Couldn't load the leaderboard.\nCheck your connection.");
@@ -279,7 +281,7 @@
 
   function openName() {
     if (!run || run.sent) return;
-    if (!configured) { openBoard(run.song); return; }
+    if (!configured || (openCache && openCache.v === false)) { openBoard(run.song); return; }
     nSong.textContent = run.song.title || run.song.id || '';
     nScore.textContent = run.score.toLocaleString('en-US');
     var saved = '';
