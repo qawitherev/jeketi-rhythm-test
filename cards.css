@@ -529,7 +529,6 @@
   pointer-events: none;
   animation: dot-pop 1.1s ease-in-out infinite;
 }
-/* green = cards ready to combine (overrides red NEW dot) */
 .cards-tab.can-combine::after, .cards-chip.can-combine::after {
   background: #22c55e;
   box-shadow: 0 0 8px rgba(34, 197, 94, .85);
@@ -554,7 +553,6 @@
 .tcard.flipped .tc-heart, .tcard.locked .tc-heart { display: none; }
 .tcard.oshi .tc-new { right: 2.6em; }
 
-/* ---- Sell confirmation popup ---- */
 #sell-confirm {
   position: fixed; inset: 0; z-index: 1000;
   display: flex; align-items: center; justify-content: center;
@@ -587,7 +585,44 @@
 @keyframes sc-fade { from { opacity: 0; } }
 @keyframes sc-pop  { from { transform: scale(.7); opacity: 0; } }
 
-/* combine animation: keep the cards flying in the overlay cheap (low memory on iOS) */
 .cmb .tcard, .cmb .tcard * { animation: none !important; transition: none !important; }
 .cmb .tcard .tc-glow, .cmb .tcard .tc-foil, .cmb .tcard .tc-sheen, .cmb .tcard .tc-sweep, .cmb .tcard .sp { display: none !important; }
 .cmb .tcard .tc-badge { filter: none !important; }
+
+@media (pointer: coarse) {
+  .tc-heart {
+    filter: none;
+    text-shadow: 0 0 .1em #fff, 0 0 .25em #fff, 0 0 .5em rgba(255, 255, 255, .8);
+  }
+
+  #cards-screen .tc-glow { filter: none; animation: none !important; transform: none; }
+  #cards-screen .t-b .tc-glow { opacity: .3; }
+  #cards-screen .t-a .tc-glow { opacity: .5; }
+  #cards-screen .t-s .tc-glow,
+  #cards-screen .t-ss .tc-glow { opacity: .85; }
+
+  #cards-screen .tc-sweep,
+  #cards-screen .sp { display: none; }
+  #cards-screen .tc-foil { animation: none !important; mix-blend-mode: normal; opacity: .28; }
+  #cards-screen .tc-sheen { mix-blend-mode: normal; }
+  #cards-screen .t-ss .tc-face { animation: none !important; background-size: 100% 100%; }
+
+  #cards-screen .tc-badge { filter: none; }
+  #cards-screen .tc-badge::before { text-shadow: 0 .03em 0 rgba(0, 0, 0, .6); }
+
+  #cards-screen .tcard.locked,
+  #cards-screen .tcard.ghost {
+    filter: none;
+    --metal: linear-gradient(145deg, #2c2c32 0%, #6e6e76 30%, #8a8a92 45%, #55555c 66%, #2c2c32 100%);
+    --ltr: linear-gradient(180deg, #d8d8dc 0%, #9a9aa2 100%);
+    --ol: #111;
+    --lg: transparent;
+    --inner: rgba(255, 255, 255, .12);
+    --rim: transparent;
+  }
+  #cards-screen .tcard.locked .tc-art img { filter: grayscale(.9) brightness(.6); }
+  #cards-screen .tcard.ghost .tc-art img { filter: grayscale(1) brightness(.5) contrast(.9); }
+  #cards-screen .tcard.locked .tc-lock { color: #b9b9c2; }
+
+  #card-viewer .t-ss .tc-glow { animation: glow-pulse 2.2s ease-in-out infinite; }
+}

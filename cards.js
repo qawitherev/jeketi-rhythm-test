@@ -72,6 +72,11 @@
     .map(([x, y, d]) => `<span class="sp" style="left:${x}%;top:${y}%;animation-delay:${d}s">✦</span>`).join('');
   const LOCK ='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg>';
 
+  const BLANK_IMG = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+  function releaseImgs(root) {
+    root.querySelectorAll('img').forEach(i => { i.removeAttribute('onerror'); i.src = BLANK_IMG; });
+  }
+
   function makeCard(m, t, owned, ghost, lite) {
     const c = document.createElement('div');
     c.className = `tcard t-${t.id.toLowerCase()}` + (owned ? '' : (ghost ? ' ghost' : ' locked'));
@@ -143,6 +148,7 @@
 
   function renderRow(deal) {
     const m = MEMBERS.find(x => x.id === tab) || MEMBERS[0];
+    releaseImgs(rowEl);
     rowEl.innerHTML = '';
     rowEl.classList.remove('deal');
     TIERS.forEach((t, i) => {
@@ -150,7 +156,8 @@
       const slot = document.createElement('div');
       slot.className = 'slot' + (e ? '' : ' empty');
       slot.style.setProperty('--i', i);
-      const c = makeCard(m, t, !!e, !e && isSeen(m, t));
+      const ghost = !e && isSeen(m, t);
+      const c = makeCard(m, t, !!e, ghost, !!e || ghost);
       if (e && e.fresh) c.insertAdjacentHTML('beforeend', '<span class="tc-new">NEW</span>');
       if (e && e.n > 1) c.insertAdjacentHTML('beforeend', `<span class="tc-count">×${e.n}</span>`);
       if (canCombine(m.id, i)) c.insertAdjacentHTML('beforeend', '<span class="tc-up">▲ COMBINE</span>');
@@ -261,6 +268,7 @@
 
   function openViewer(m, t, opts = {}) {
     clearTimeout(revealTimer);
+    releaseImgs(vWrap);
     vWrap.innerHTML = '';
     const c = makeCard(m, t, true);
     vWrap.appendChild(c);
@@ -348,6 +356,7 @@
     clearTimeout(revealTimer);
     if (!viewerOpen()) return;
     V.classList.remove('show');
+    releaseImgs(vWrap);
     vWrap.innerHTML = '';
     if (screenOpen()) { renderTabs(); renderRow(false); renderProgress(); }
   }
