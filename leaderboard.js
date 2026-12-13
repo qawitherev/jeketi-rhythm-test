@@ -79,7 +79,7 @@
   }
 
   function fetchBoard(songId) {
-    var url = API + '/rest/v1/leaderboard_public?select=player_name,score,accuracy&song_id=eq.' + encodeURIComponent(songId) +
+    var url = API + '/rest/v1/leaderboard_public?select=player_name,score&song_id=eq.' + encodeURIComponent(songId) +
       '&order=score.desc,created_at.asc&limit=10';
     return req(url, { headers: { 'apikey': SUPABASE_KEY } });
   }
@@ -123,7 +123,6 @@
     '.lb-rank{flex:0 0 2.2em;text-align:right;color:#e0488a;font-family:var(--font-impact,Fredoka,sans-serif)}' +
     '.lb-pname{flex:1;min-width:0;text-align:left;letter-spacing:.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '.lb-pscore{font-variant-numeric:tabular-nums}' +
-    '.lb-pacc{flex:0 0 4.2em;text-align:right;opacity:.6;font-size:.8em}' +
     '.lb-msg{padding:clamp(10px,3dvh,22px) 6px;font:600 clamp(15px,3.8dvh,22px)/1.3 Fredoka,sans-serif;white-space:pre-line}' +
     '.lb-note{font:500 clamp(12px,2.8dvh,15px)/1.2 Fredoka,sans-serif;opacity:.65;margin:6px 0 0}' +
     '.lb-extra{font:700 clamp(12px,3dvh,16px)/1.25 Fredoka,sans-serif;color:#b0630a;margin:0 0 6px}' +
@@ -183,8 +182,7 @@
       var rank = el('div', 'lb-rank'); rank.textContent = String(i + 1);
       var nm = el('div', 'lb-pname'); nm.textContent = r.player_name;
       var sc = el('div', 'lb-pscore'); sc.textContent = Number(r.score).toLocaleString('en-US');
-      var ac = el('div', 'lb-pacc'); ac.textContent = (r.accuracy == null ? '' : Number(r.accuracy).toFixed(1) + '%');
-      row.appendChild(rank); row.appendChild(nm); row.appendChild(sc); row.appendChild(ac);
+      row.appendChild(rank); row.appendChild(nm); row.appendChild(sc);
       lbListEl.appendChild(row);
     });
   }
