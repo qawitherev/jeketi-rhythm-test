@@ -483,8 +483,8 @@
       {"player_name": "CiiZe", "score": 1452332, "accuracy": 99.15},
     ],
     "Heavy_Rotation": [
-      {"player_name": "Uyunnn", "score": 1529676, "accuracy": 99.89},
       {"player_name": "SgWn", "score": 1514185, "accuracy": 99.69},
+      {"player_name": "Uyunnn", "score": 1512962, "accuracy": 99.89},
       {"player_name": "IHateDURRR", "score": 1506507, "accuracy": 95.9},
       {"player_name": "DurrAbdur", "score": 1506439, "accuracy": 99.25},
       {"player_name": "mamalgg", "score": 1504036, "accuracy": 99.96},
@@ -1246,8 +1246,8 @@
   mPop.id = 'lb-maint';
   mPop.innerHTML =
     '<div class="lb-box lb-narrow">' +
-      '<div class="lb-msg">Leaderboard is closed (final results)</div>' +
-      '<div class="lb-btns"><button type="button" class="lb-btn lb-go">OK</button></div>' +
+      '<div class="lb-msg">LEADERBOARD IS CLOSED</div>' +
+      '<div class="lb-btns"><button type="button" class="lb-btn lb-go" style="max-width:none;flex:1 1 auto;padding:0 18px;white-space:nowrap">SHOW FINAL RESULTS</button></div>' +
     '</div>';
   document.body.appendChild(mPop);
   var mOk = mPop.querySelector('.lb-go');
