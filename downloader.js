@@ -11,9 +11,9 @@
   ];
   const CARDS = [
     'anindya', 'aralie', 'bernadya', 'christy', 'cynthia', 'daisy', 'danella', 'delynn', 'dream_back', 'eli', 'elin',
-    'ella', 'erine', 'feni', 'fiony', 'freya', 'fritzy', 'gita', 'gracie', 'greesel', 'indah', 'jessi', 'kathrina',
+    'ella', 'erine', 'feni_v2', 'fiony', 'freya', 'fritzy', 'gita', 'gracie', 'greesel', 'indah', 'jessi', 'kathrina',
     'kimmy', 'lana', 'levi', 'lia', 'lily', 'love_back', 'lulu', 'lyn', 'marsha', 'michie', 'muthe', 'nachia', 'nala',
-    'nayla', 'oline', 'olla', 'oniel', 'passion_back', 'pia', 'raisha', 'ribka', 'trisha'
+    'nayla', 'oline', 'olla', 'oniel', 'passion_back', 'pia_v2', 'raisha', 'ribka', 'trisha'
   ];
   const STEP1_PARALLEL = 3;
   const MIN_FREE_MB = 120;

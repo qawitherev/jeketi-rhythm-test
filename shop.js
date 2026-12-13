@@ -72,7 +72,7 @@
   const GUESTS = {
     bernadya: { id: 'bernadya', name: 'Bernadya', team: 'Special', color: '#ff6ad5', front: 'images/cards/bernadya.webp', back: 'images/cards/love_back.webp', guest: true },
     tasya: { id: 'tasya', name: 'Tasya', caption: 'Tasya Tety', team: 'Special', color: '#ff6ad5', front: 'images/cards/tasya.webp', back: 'images/cards/love_back.webp', guest: true },
-    pia: { id: 'pia', name: 'Pia', caption: 'Pia Meraleo', team: 'Special', color: '#ff6ad5', front: 'images/cards/pia.webp', back: 'images/cards/love_back.webp', guest: true },
+    pia: { id: 'pia', name: 'Pia', caption: 'Pia Meraleo', team: 'Special', color: '#ff6ad5', front: 'images/cards/pia_v2.webp', back: 'images/cards/love_back.webp', guest: true },
     kanaia: { id: 'kanaia', name: 'Kanaia', caption: 'Kanaia Asa', team: 'Special', color: '#ff6ad5', front: 'images/cards/kanaia.webp', back: 'images/cards/love_back.webp', guest: true },
     tana: { id: 'tana', name: 'Tana', caption: 'Tana Nona', team: 'Special', color: '#ff6ad5', front: 'images/cards/tana.webp', back: 'images/cards/love_back.webp', guest: true },
     shani: { id: 'shani', name: 'Shani', caption: 'Kak Ci Shani', team: 'Special', color: '#ff6ad5', front: 'images/cards/shani.webp', back: 'images/cards/love_back.webp', guest: true },

@@ -25,9 +25,10 @@
   ];
   const byName = (a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' });
   TEAMS.forEach(T => T.members.sort(byName));
+  const IMG_SUFFIX = { feni: '_v2' };
   const MEMBERS = TEAMS.flatMap(T => T.members.map(name => {
     const id = name.toLowerCase();
-    return { id, name, team: T.id, color: T.color, front: `images/cards/${id}.webp`, back: T.back };
+    return { id, name, team: T.id, color: T.color, front: `images/cards/${id}${IMG_SUFFIX[id] || ''}.webp`, back: T.back };
   }));
 
   const BURST_COLORS = {
