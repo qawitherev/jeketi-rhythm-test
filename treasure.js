@@ -10,7 +10,7 @@
       newCard: 'MIAW!', dupe: 'MIAW MIAW',
     } },
     wakaka_people: { cards: [['marsha', 'A'], ['greesel', 'A']], text: { found: 'GLICA FOUND', button: 'GLICA?' } },
-    '12_seconds': { cards: [['lana', 'A'], ['nayla', 'A']], text: { found: 'LANAY FOUND', button: 'IYAIN AJA' } },
+    '12_seconds': { cards: [['lana', 'A'], ['nayla', 'A']], text: { found: 'LANAY FOUND', button: 'LANAY!!!' } },
     dekat_namun_jauh: { cards: [['danella', 'A'], ['daisy', 'A']] },
     bagai_cinta_pertama: { equipped: 'S' },
     jurus_rahasia_teleport_revoice: { oneOf: [['ella', 'A'], ['aralie', 'A'], ['oniel', 'A'], ['cynthia', 'A'], ['freya', 'A']] },
@@ -103,7 +103,7 @@
     sambil_menggandeng_erat_tanganku: { anyMember: 'A' },
   };
 
-  const DEFAULT_CHANCE = 0.48;
+  const DEFAULT_CHANCE = 1;
   const CHIME_GAIN = 3;
 
   const END_DAY = null;
