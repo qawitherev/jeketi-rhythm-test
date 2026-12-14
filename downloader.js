@@ -20,7 +20,7 @@
   // A single file is given up on (and retried) if no bytes arrive for this long.
   const STALL_MS = 20000;
   // These two names MUST match PACK and AUDIO in sw.js, so the service worker can serve what we store here.
-  const PACK_CACHE = 'jeketi-pack-p2';
+  const PACK_CACHE = 'jeketi-pack-p3';
   const AUDIO_CACHE = 'jeketi-audio-v2';
 
   const FLAG = 'jeketi.pack.' + PACK_ID;
