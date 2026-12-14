@@ -1135,6 +1135,86 @@
 
   var LS_MINE = 'jeketi.lb.mine.';
 
+  var SUPABASE_URL = 'https://gpbffmigrfacgwdjcqhj.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_sAuwhgZR34XPG--2Pk6uvw_A6kpAmVR';
+  var LS_SESSION = 'jeketi.lb.session';
+  var LS_CLAIM = 'jeketi.lb.claimed';
+  var CLAIM_GAP = 300000;
+  var firstClaim = true;
+  var API = SUPABASE_URL.replace(/\/+$/, '');
+  var configured = SUPABASE_URL.indexOf('YOUR') === -1 && SUPABASE_KEY.indexOf('YOUR') === -1;
+  var HEAD = { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' };
+
+  function req(url, opts) {
+    return fetch(url, opts).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null;
+        try { j = t ? JSON.parse(t) : null; } catch (e) {  }
+        if (!r.ok) {
+          var err = new Error((j && (j.message || j.msg || j.error_description)) || ('HTTP ' + r.status));
+          err.status = r.status;
+          throw err;
+        }
+        return j;
+      });
+    });
+  }
+
+  function loadSession() { try { return JSON.parse(localStorage.getItem(LS_SESSION) || 'null'); } catch (e) { return null; } }
+  function saveSession(s) {
+    try {
+      localStorage.setItem(LS_SESSION, JSON.stringify({
+        access_token: s.access_token,
+        refresh_token: s.refresh_token,
+        expires_at: s.expires_at || (Math.floor(Date.now() / 1000) + (s.expires_in || 3600))
+      }));
+    } catch (e) {  }
+  }
+
+  function signInAnon() {
+    return req(API + '/auth/v1/signup', { method: 'POST', headers: HEAD, body: JSON.stringify({ data: {} }) })
+      .then(function (s) { saveSession(s); return s.access_token; });
+  }
+
+  function getToken() {
+    var s = loadSession();
+    var now = Math.floor(Date.now() / 1000);
+    if (s && s.access_token && s.expires_at - 60 > now) return Promise.resolve(s.access_token);
+    if (s && s.refresh_token) {
+      return req(API + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: HEAD, body: JSON.stringify({ refresh_token: s.refresh_token }) })
+        .then(function (n) { saveSession(n); return n.access_token; })
+        .catch(function (e) {
+          if (e.status === 400 || e.status === 401 || e.status === 403 || e.status === 422) return signInAnon();
+          throw e;
+        });
+    }
+    return signInAnon();
+  }
+
+  function claimGifts() {
+    if (!configured || !loadSession()) return Promise.resolve({ points: 0, messages: [] });
+    var first = firstClaim;
+    firstClaim = false;
+    if (!first) {
+      var last = 0;
+      try { last = Number(localStorage.getItem(LS_CLAIM)) || 0; } catch (e) {  }
+      if (Date.now() - last < CLAIM_GAP) return Promise.resolve({ points: 0, messages: [] });
+    }
+    try { localStorage.setItem(LS_CLAIM, String(Date.now())); } catch (e) {  }
+    return getToken().then(function (token) {
+      var h = { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token };
+      return req(API + '/rest/v1/rpc/claim_gifts', { method: 'POST', headers: h, body: '{}' });
+    }).then(function (r) {
+      if (typeof r === 'number') return { points: r, messages: [] };
+      if (r && typeof r.points === 'number') return { points: r.points, messages: r.messages || [] };
+      return { points: 0, messages: [] };
+    }).catch(function () {
+      try { localStorage.removeItem(LS_CLAIM); } catch (e) {  }
+      return { points: 0, messages: [] };
+    });
+  }
+
+
   var css = '' +
     "#lb-submit{display:block;visibility:hidden;flex:none;margin:6px auto 0;font:800 17px/1.05 Fredoka,var(--font-game,sans-serif);letter-spacing:.06em;" +
       "text-align:center;color:#fff;text-shadow:0 2px 0 rgba(160,40,90,.35);padding:.42em 1em .5em;border:2px solid #fff;border-radius:999px;" +
@@ -1305,7 +1385,7 @@
   }, true);
 
   window.Leaderboard = {
-    claimGifts: function () { return Promise.resolve({ points: 0, messages: [] }); },
+    claimGifts: claimGifts,
     onResults: function (song, score, acc) {
       var ok = !!(song && song.id && score > 0);
       run = ok ? { song: song, score: Math.round(score), acc: Math.round((acc || 0) * 10000) / 100, sent: false } : null;
