@@ -1144,7 +1144,7 @@ function audioMimeOf(url) {
 (function newPlayerNotice() {
   const IOS_ONLY = false;
   const KEY = 'jeketi.iosNotice';
-  const MSG = 'maaf kalo beberapa device ios ga ada suara lagunya atau notes ga sesuai sama beat, sampai saat ini belum ada fix... tolong main di device lain atau laptop dulu ya huhuhu';
+  const MSG = '\u2022 Kalau lagu dan beat dikira tidak sesuai, atur AUDIO OFFSET di menu OPTION\n\u2022 Jangan lupa EXPORT PROGRESS untuk simpan kartu dan skor ke device';
   if (IOS_ONLY && !IS_IOS) return;
   try { if (localStorage.getItem(KEY)) return; } catch (e) {  }
   let sawStarter = false, timer = 0;
@@ -1154,17 +1154,19 @@ function audioMimeOf(url) {
     el.style.cssText = 'position:fixed;inset:0;z-index:2147483400;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);padding:20px;box-sizing:border-box';
     el.innerHTML = '<div style="max-width:520px;width:100%;padding:22px 24px;border-radius:18px;text-align:center;background:#1d3a2a;border:3px solid #ffcc33;box-shadow:0 8px 30px rgba(0,0,0,.6);color:#f3ecd8;font-family:var(--font-ui,Fredoka,system-ui,sans-serif)">' +
       '<div style="font-size:22px;font-weight:900;letter-spacing:2px;color:#ffcc33;margin-bottom:10px">INFO</div>' +
-      '<div style="font-size:17px;line-height:1.45"></div>' +
+      '<div style="font-size:17px;line-height:1.45;white-space:pre-line;text-align:left"></div>' +
       '<button type="button" style="margin-top:18px;font:inherit;font-weight:900;font-size:18px;letter-spacing:2px;padding:.5em 2em;border-radius:99px;border:3px solid #fff3b0;background:linear-gradient(180deg,#ffd34d,#e8a400);color:#fff;cursor:pointer">OK</button></div>';
     el.querySelector('div > div:nth-child(2)').textContent = MSG;
     el.querySelector('button').onclick = () => {
       try { localStorage.setItem(KEY, '1'); } catch (e) {  }
       el.remove();
+      window.jeketiNoticePending = false;
+      window.dispatchEvent(new Event('jeketi:notice-closed'));
     };
     document.body.appendChild(el);
   };
   timer = setInterval(() => {
-    if (needsStarter()) { sawStarter = true; return; }
+    if (needsStarter()) { sawStarter = true; window.jeketiNoticePending = true; return; }
     if (!sawStarter) return;
     const onSongSelect = menuScreen.style.display !== 'none' && mode === 'idle' && !document.getElementById('pack-overlay');
     if (!onSongSelect) return;

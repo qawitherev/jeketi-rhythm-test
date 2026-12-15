@@ -1,6 +1,9 @@
-// gifts.js - claims Points gifts sent from Supabase (uses Leaderboard.claimGifts)
 (function () {
-  // Shows the gift card and resolves only when the player taps ACCEPT.
+  var BONUS_KEY = 'jeketi.gift.bonus1m';
+  var SESSION_KEY = 'jeketi.lb.session';
+  var BONUS_POINTS = 4800;
+  var BONUS_MESSAGE = 'Thank you for playing!! bonus point buat semua pemain, merayakan 1.000.000 views web game (dan marsha mainin di live).';
+
   function popup(total, messages) {
     return new Promise(function (resolve) {
       var ov = document.createElement('div');
@@ -60,16 +63,54 @@
   }
 
   var busy = false;
-  function checkGifts() {
-    if (busy || !window.Leaderboard || !Leaderboard.claimGifts || !window.Points) return;
-    if (inSong()) { setTimeout(checkGifts, 5000); return; } // never interrupt a song
-    busy = true;
-    Leaderboard.claimGifts().then(function (r) {
+  function waiting() {
+    try { if (window.Packs && Packs.needsStarter()) return true; } catch (e) {  }
+    return !!window.jeketiNoticePending;
+  }
+  function waitReady() {
+    return new Promise(function (resolve) {
+      var iv = 0;
+      function tick() {
+        if (waiting() || inSong()) return;
+        clearInterval(iv);
+        window.removeEventListener('jeketi:notice-closed', onClosed);
+        resolve();
+      }
+      function onClosed() { setTimeout(tick, 250); }
+      window.addEventListener('jeketi:notice-closed', onClosed);
+      iv = setInterval(tick, 700);
+      tick();
+    });
+  }
+  function eligible() {
+    try { return !localStorage.getItem(BONUS_KEY) && !localStorage.getItem(SESSION_KEY); } catch (e) { return false; }
+  }
+  function bonus() {
+    if (!window.Points || !eligible()) return Promise.resolve();
+    return waitReady().then(function () {
+      if (!eligible()) return;
+      try {
+        localStorage.setItem(BONUS_KEY, '1');
+        if (!localStorage.getItem(BONUS_KEY)) return;
+      } catch (e) { return; }
+      Points.add(BONUS_POINTS);
+      return popup(BONUS_POINTS, [BONUS_MESSAGE]);
+    });
+  }
+  function claimServer() {
+    if (!window.Leaderboard || !Leaderboard.claimGifts) return Promise.resolve();
+    return Leaderboard.claimGifts().then(function (r) {
       if (r && r.points > 0) {
         Points.add(r.points);
         return popup(r.points, r.messages);
       }
-    }).catch(function () {}).then(function () { busy = false; });
+    });
+  }
+  function checkGifts() {
+    if (busy || !window.Points) return;
+    if (inSong()) { setTimeout(checkGifts, 5000); return; }
+    busy = true;
+    bonus().then(claimServer).catch(function () {}).then(function () { busy = false; });
   }
 
   window.addEventListener('load', function () { setTimeout(checkGifts, 800); });
