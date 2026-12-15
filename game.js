@@ -273,7 +273,7 @@ function buzz(ms) {
   navigator.vibrate(ms);
 }
 const OPT_KEY = 'jeketi.options';
-const OPT = { music: 1, sfx: 1, vib: true, gfx: GFX_DEFAULT, speed: SPEED_DEFAULT, extra: 0, offset: 0, keys: DEFAULT_KEYS.slice() };
+const OPT = { music: 0.8, sfx: 0.8, vib: true, gfx: GFX_DEFAULT, speed: SPEED_DEFAULT, extra: 0, offset: 0, keys: DEFAULT_KEYS.slice() };
 const OFFSET_MIN = -480, OFFSET_MAX = 480, OFFSET_STEP = 5;
 function clockShift() { return useAudio ? -OPT.offset : 0; }
 const EXTRA_MAX = 10, EXTRA_STEP = 0.5;
@@ -1755,7 +1755,7 @@ async function tryFullscreen() {
   } catch (e) {  }
 }
 
-const SFX_VOLUME = 1.5;
+const SFX_VOLUME = 1;
 function ensureAudio() {
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();

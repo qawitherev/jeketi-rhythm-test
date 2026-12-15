@@ -1,7 +1,17 @@
 (() => {
   'use strict';
-  const CURRENT = Number(window.GAME_VERSION) || 0;
+  const CURRENT = window.GAME_VERSION ? String(window.GAME_VERSION) : '';
   if (!CURRENT || location.protocol === 'file:') return;
+
+  // Versions look like "1.0", "1.1", ... "1.10", "2.0". Compare part by part (1.10 is newer than 1.9).
+  function cmp(a, b) {
+    const pa = String(a).split('.'), pb = String(b).split('.');
+    for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+      const x = parseInt(pa[i], 10) || 0, y = parseInt(pb[i], 10) || 0;
+      if (x !== y) return x > y ? 1 : -1;
+    }
+    return 0;
+  }
 
   const CHECK_EVERY_MS = 5 * 60 * 1000;
   const RETRY_MS = 8000;
@@ -30,10 +40,10 @@
   }
 
   function applyWhenSafe() {
-    if (latest <= CURRENT) return;
+    if (cmp(latest, CURRENT) <= 0) return;
     let tried = null;
     try { tried = sessionStorage.getItem(GUARD); } catch (e) {  }
-    if (tried && Number(tried) >= latest) return;
+    if (tried === latest) return;
     if (safeToReload()) { reloadNow(); return; }
     clearTimeout(waiting);
     waiting = setTimeout(applyWhenSafe, RETRY_MS);
@@ -47,8 +57,8 @@
     try {
       const res = await fetch('version.js?t=' + now, { cache: 'no-store' });
       if (!res.ok) return;
-      const m = /GAME_VERSION\s*=\s*(\d+)/.exec(await res.text());
-      if (m) { latest = Math.max(latest, Number(m[1])); applyWhenSafe(); }
+      const m = /GAME_VERSION\s*=\s*['"]?([\w.\-]+)/.exec(await res.text());
+      if (m) { if (cmp(m[1], latest) > 0) latest = m[1]; applyWhenSafe(); }
     } catch (e) {  }
     finally { checking = false; }
   }

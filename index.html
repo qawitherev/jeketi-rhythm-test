@@ -38,8 +38,8 @@
     fetch('version.js?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.text() : ''; })
       .then(function (text) {
-        var m = /GAME_VERSION\s*=\s*(\d+)/.exec(text);
-        finish(m && Number(m[1]));
+        var m = /GAME_VERSION\s*=\s*['"]?([\w.\-]+)/.exec(text);
+        finish(m && m[1]);
       })
       .catch(function () { finish(); });
   }
