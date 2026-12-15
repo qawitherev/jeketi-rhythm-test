@@ -19,6 +19,15 @@ window.CHART_DATA = [
     "duration": 195
   },
   {
+    "time": 2111,
+    "lane": 1
+  },
+  {
+    "time": 2331,
+    "lane": 2,
+    "duration": 156
+  },
+  {
     "time": 2331,
     "lane": 3,
     "duration": 156
@@ -49,6 +58,10 @@ window.CHART_DATA = [
     "duration": 334
   },
   {
+    "time": 4988,
+    "lane": 2
+  },
+  {
     "time": 5340,
     "lane": 0,
     "duration": 305
@@ -64,6 +77,10 @@ window.CHART_DATA = [
   },
   {
     "time": 6017,
+    "lane": 2
+  },
+  {
+    "time": 6150,
     "lane": 2
   },
   {
@@ -110,6 +127,11 @@ window.CHART_DATA = [
     "duration": 220
   },
   {
+    "time": 8984,
+    "lane": 2,
+    "duration": 220
+  },
+  {
     "time": 9285,
     "lane": 3
   },
@@ -148,8 +170,8 @@ window.CHART_DATA = [
     "duration": 382
   },
   {
-    "time": 12391,
-    "lane": 2,
+    "time": 12431,
+    "lane": 1,
     "duration": 382
   },
   {
@@ -188,8 +210,9 @@ window.CHART_DATA = [
     "duration": 158
   },
   {
-    "time": 16400,
-    "lane": 1
+    "time": 16391,
+    "lane": 2,
+    "duration": 157
   },
   {
     "time": 16623,
@@ -235,7 +258,11 @@ window.CHART_DATA = [
     "lane": 1
   },
   {
-    "time": 19023,
+    "time": 19000,
+    "lane": 1
+  },
+  {
+    "time": 19054,
     "lane": 2,
     "duration": 177
   },
@@ -245,8 +272,8 @@ window.CHART_DATA = [
     "duration": 222
   },
   {
-    "time": 19583,
-    "lane": 1,
+    "time": 19572,
+    "lane": 0,
     "duration": 246
   },
   {
@@ -309,6 +336,11 @@ window.CHART_DATA = [
     "time": 23452,
     "lane": 1,
     "duration": 227
+  },
+  {
+    "time": 23452,
+    "lane": 3,
+    "duration": 216
   },
   {
     "time": 23746,
@@ -378,6 +410,10 @@ window.CHART_DATA = [
     "time": 31379,
     "lane": 3,
     "duration": 154
+  },
+  {
+    "time": 31550,
+    "lane": 0
   },
   {
     "time": 31626,
@@ -491,6 +527,10 @@ window.CHART_DATA = [
     "lane": 2
   },
   {
+    "time": 41942,
+    "lane": 2
+  },
+  {
     "time": 42029,
     "lane": 1
   },
@@ -507,7 +547,15 @@ window.CHART_DATA = [
   {
     "time": 43278,
     "lane": 2,
-    "duration": 355
+    "duration": 161
+  },
+  {
+    "time": 43540,
+    "lane": 1
+  },
+  {
+    "time": 43633,
+    "lane": 2
   },
   {
     "time": 43758,
@@ -529,12 +577,20 @@ window.CHART_DATA = [
     "lane": 2
   },
   {
+    "time": 44836,
+    "lane": 1
+  },
+  {
     "time": 44945,
     "lane": 0
   },
   {
     "time": 45006,
     "lane": 3
+  },
+  {
+    "time": 45099,
+    "lane": 0
   },
   {
     "time": 45286,
@@ -545,6 +601,11 @@ window.CHART_DATA = [
     "time": 45585,
     "lane": 1,
     "duration": 212
+  },
+  {
+    "time": 45852,
+    "lane": 2,
+    "duration": 559
   },
   {
     "time": 45852,
@@ -567,20 +628,68 @@ window.CHART_DATA = [
     "duration": 186
   },
   {
-    "time": 47794,
+    "time": 47770,
     "lane": 2
   },
   {
-    "time": 48108,
+    "time": 47848,
+    "lane": 1
+  },
+  {
+    "time": 47883,
+    "lane": 3
+  },
+  {
+    "time": 47930,
     "lane": 0
+  },
+  {
+    "time": 47968,
+    "lane": 2
+  },
+  {
+    "time": 48020,
+    "lane": 3
+  },
+  {
+    "time": 48057,
+    "lane": 1
+  },
+  {
+    "time": 48159,
+    "lane": 0
+  },
+  {
+    "time": 48159,
+    "lane": 2
+  },
+  {
+    "time": 48268,
+    "lane": 1
   },
   {
     "time": 48268,
     "lane": 3
   },
   {
-    "time": 48420,
+    "time": 48313,
+    "lane": 0
+  },
+  {
+    "time": 48384,
+    "lane": 2
+  },
+  {
+    "time": 48448,
     "lane": 1
+  },
+  {
+    "time": 48597,
+    "lane": 2
+  },
+  {
+    "time": 48602,
+    "lane": 0
   },
   {
     "time": 48632,
@@ -595,8 +704,40 @@ window.CHART_DATA = [
     "lane": 0
   },
   {
+    "time": 48812,
+    "lane": 2
+  },
+  {
+    "time": 48927,
+    "lane": 0
+  },
+  {
+    "time": 48944,
+    "lane": 3
+  },
+  {
+    "time": 48993,
+    "lane": 1
+  },
+  {
+    "time": 49093,
+    "lane": 2
+  },
+  {
+    "time": 49098,
+    "lane": 0
+  },
+  {
+    "time": 49128,
+    "lane": 1
+  },
+  {
     "time": 49201,
     "lane": 3
+  },
+  {
+    "time": 49308,
+    "lane": 2
   },
   {
     "time": 49401,
@@ -627,12 +768,20 @@ window.CHART_DATA = [
     "lane": 2
   },
   {
+    "time": 51697,
+    "lane": 1
+  },
+  {
     "time": 51790,
     "lane": 0
   },
   {
     "time": 51859,
     "lane": 3
+  },
+  {
+    "time": 51948,
+    "lane": 2
   },
   {
     "time": 52071,
@@ -658,6 +807,11 @@ window.CHART_DATA = [
     "time": 54973,
     "lane": 0,
     "duration": 254
+  },
+  {
+    "time": 55278,
+    "lane": 1,
+    "duration": 321
   },
   {
     "time": 55278,
