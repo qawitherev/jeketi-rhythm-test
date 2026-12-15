@@ -632,14 +632,6 @@ window.CHART_DATA = [
     "lane": 2
   },
   {
-    "time": 47848,
-    "lane": 1
-  },
-  {
-    "time": 47883,
-    "lane": 3
-  },
-  {
     "time": 47930,
     "lane": 0
   },
@@ -652,16 +644,8 @@ window.CHART_DATA = [
     "lane": 3
   },
   {
-    "time": 48057,
-    "lane": 1
-  },
-  {
     "time": 48159,
     "lane": 0
-  },
-  {
-    "time": 48159,
-    "lane": 2
   },
   {
     "time": 48268,
@@ -670,38 +654,22 @@ window.CHART_DATA = [
   {
     "time": 48268,
     "lane": 3
-  },
-  {
-    "time": 48313,
-    "lane": 0
   },
   {
     "time": 48384,
     "lane": 2
   },
   {
-    "time": 48448,
-    "lane": 1
-  },
-  {
     "time": 48597,
     "lane": 2
   },
   {
-    "time": 48602,
+    "time": 48642,
     "lane": 0
-  },
-  {
-    "time": 48632,
-    "lane": 1
   },
   {
     "time": 48705,
     "lane": 3
-  },
-  {
-    "time": 48780,
-    "lane": 0
   },
   {
     "time": 48812,
@@ -716,20 +684,12 @@ window.CHART_DATA = [
     "lane": 3
   },
   {
-    "time": 48993,
-    "lane": 1
-  },
-  {
     "time": 49093,
     "lane": 2
   },
   {
     "time": 49098,
     "lane": 0
-  },
-  {
-    "time": 49128,
-    "lane": 1
   },
   {
     "time": 49201,
@@ -778,10 +738,6 @@ window.CHART_DATA = [
   {
     "time": 51859,
     "lane": 3
-  },
-  {
-    "time": 51948,
-    "lane": 2
   },
   {
     "time": 52071,
