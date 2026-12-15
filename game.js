@@ -225,8 +225,8 @@ let stats = { PERFECT: 0, GREAT: 0, GOOD: 0, BAD: 0, MISS: 0 };
 let judgedCount = 0;
 let perfectStreak = 0;
 let missCount = 0;
-let missLimit = 20;
-const PERFECTS_PER_HEAL = 50;
+let missLimit = 30;
+const PERFECTS_PER_HEAL = 30;
 let healCount = 0;
 let scoreMult = 1;
 let scoreNorm = 1;
@@ -5161,7 +5161,7 @@ function startPlayback() {
   resetRunState();
   scoreMult = 1;
   if (window.Shop) { const run = Shop.beginRun(currentSong); scoreMult = run.mult; }
-  missLimit = Math.min(20, Math.max(10, Math.ceil(currentChart.length * 0.05)));
+  missLimit = 30;
   updateLife();
   buildQueue(currentChart);
   { const total = perfectRunTotal(); scoreNorm = total > 0 ? BASE_MAX_SCORE / total : 1; }
