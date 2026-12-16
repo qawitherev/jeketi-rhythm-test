@@ -1363,9 +1363,7 @@ function gradeFor(acc, sc) {
   return 'C';
 }
 
-const POINT_LOGO_SRC = 'images/point.png';
-const POINT_LOGO_HTML = '<img class="rl-pt-logo" src="' + POINT_LOGO_SRC + '" alt="" ' +
-  'onerror="this.outerHTML=\'<span class=&quot;rl-pt-logo rl-pt-coin&quot;>P</span>\'">';
+const POINT_LOGO_HTML = '<span class="rl-pt-logo rl-pt-coin">P</span>';
 
 function recordRun(song) {
   if (!song) return false;

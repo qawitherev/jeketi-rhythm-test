@@ -1135,8 +1135,8 @@
 
   var LS_MINE = 'jeketi.lb.mine.';
 
-  var SUPABASE_URL = 'https://gpbffmigrfacgwdjcqhj.supabase.co';
-  var SUPABASE_KEY = 'sb_publishable_sAuwhgZR34XPG--2Pk6uvw_A6kpAmVR';
+  var SUPABASE_URL = 'YOUR_LOCAL_SUPABASE_URL';
+  var SUPABASE_KEY = 'YOUR_LOCAL_SUPABASE_KEY';
   var LS_SESSION = 'jeketi.lb.session';
   var LS_CLAIM = 'jeketi.lb.claimed';
   var CLAIM_GAP = 300000;

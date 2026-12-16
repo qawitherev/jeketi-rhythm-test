@@ -190,7 +190,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const screen = document.createElement('div');
   screen.id = 'daily-screen';
-  screen.innerHTML = '<div class="dy-head"><button class="dy-back gif-btn" type="button" aria-label="Back"><span class="back-pill">BACK</span></button><div class="dy-title"><img src="images/daily.gif" alt="Daily" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'dy-title-text\',textContent:\'DAILY\'}))"></div>' +
+  screen.innerHTML = '<div class="dy-head"><button class="dy-back gif-btn" type="button" aria-label="Back"><span class="back-pill">BACK</span></button><div class="dy-title"><span class="dy-title-text">DAILY</span></div>' +
     '<div class="dy-pts"></div></div><div class="dy-body"></div>' +
     '<div class="dy-toast"></div>';
   document.body.appendChild(screen);

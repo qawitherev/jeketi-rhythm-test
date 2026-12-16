@@ -1,20 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=M+PLUS+Rounded+1c:wght@800;900&family=Fredoka:wght@600;700&display=swap');
-
-@font-face {
-  font-family: 'GameFont1';
-  src: url('fonts/font1.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'GameFont2';
-  src: url('fonts/font2.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
+@import url('fonts/google.css');
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -36,8 +20,8 @@ html {
 }
 
 :root {
-  --font-ui: 'GameFont1', 'Arial Rounded MT Bold', sans-serif;
-  --font-text: 'GameFont2', 'Verdana', sans-serif;
+  --font-ui: 'Arial Rounded MT Bold', sans-serif;
+  --font-text: 'Verdana', sans-serif;
 
   --font-game: 'Baloo 2', 'Segoe UI', sans-serif;
   --font-impact: 'M PLUS Rounded 1c', 'Arial Black', sans-serif;

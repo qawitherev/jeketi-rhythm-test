@@ -1,0 +1,6 @@
+# Local build/test tooling
+.DS_Store
+.npm-cache/
+node_modules/
+artifacts/
+.worktrees/
