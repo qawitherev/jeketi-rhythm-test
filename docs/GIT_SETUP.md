@@ -15,12 +15,13 @@ A separate branch holds the runnable, locally hardened starter:
 
 **<https://github.com/qawitherev/jeketi-rhythm-test/tree/local-starter>**
 
-That branch is one standalone commit
-`92126be6039e27f73888dcfb61be4bbadaba43d8` — it does not share Git ancestry
-with upstream `main`. This was deliberate: it versions the complete working
-snapshot in one reviewable baseline instead of replaying the original
-repository's large history. Use the original `main` branch when you want
-upstream history; use `local-starter` when you want this runnable version.
+That branch starts from one standalone baseline commit
+`92126be6039e27f73888dcfb61be4bbadaba43d8` (the following commits only add
+these setup notes) — it does not share Git ancestry with upstream `main`.
+This was deliberate: it versions the complete working snapshot in one
+reviewable baseline instead of replaying the original repository's large
+history. Use the original `main` branch when you want upstream history; use
+`local-starter` when you want this runnable version.
 
 ## Local repository
 
