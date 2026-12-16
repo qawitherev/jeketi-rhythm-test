@@ -3,5 +3,6 @@
 node_modules/
 artifacts/
 research/creator-repo-history/
+.worktrees/
 .rea-install-result.json
 .rea-install-stderr.log

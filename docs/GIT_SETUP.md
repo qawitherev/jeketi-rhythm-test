@@ -44,6 +44,47 @@ not committed. The 82 MB `research/rea-analysis.json` is tracked for
 reproducibility; GitHub warns that it is above the recommended 50 MB file size
 (it is well below the 100 MB hard limit).
 
+## Clean PR branch: `pr-ready`
+
+`.gitignore` cannot remove already-tracked files from a PR: it only stops
+untracked files from being added. A PR from `local-starter` would therefore
+still include the README/docs/research and would compare against upstream using
+unrelated histories.
+
+For a real upstream PR, use the separate branch **`pr-ready`**:
+
+- local branch: `pr-ready` (tracks `origin/pr-ready`);
+- start/base: `origin/main` = upstream commit `7083a2ce…`;
+- commit: `e05e862d773c7cd7b6f22bd1f432dbfab39db08e`
+  (“Local-safe game build: remove telemetry and broken asset requests”);
+- diff versus upstream: **1 commit, 15 files**
+  (`game.html`, `game.js`, `daily.js`, `leaderboard.js`, `style.css`,
+  8 self-hosted font files + `fonts/google.css`, `.gitignore`);
+- no README, docs, research, `app/`, tests, tools or server are present in this
+  branch.
+
+GitHub compare URLs:
+
+- against the original repo:
+  <https://github.com/bayunuratmaja13/jeketi-rhythm-test/compare/main...qawitherev:pr-ready?expand=1>
+- against your fork's `main`:
+  <https://github.com/qawitherev/jeketi-rhythm-test/compare/main...pr-ready?expand=1>
+
+The `.gitignore` on `pr-ready` only ignores local build scratch
+(`.DS_Store`, `.npm-cache/`, `node_modules/`, `artifacts/`, `.worktrees/`).
+The reason the README/docs/research are absent from a PR is that they are not
+on this branch at all — not because `.gitignore` hides tracked files.
+
+To add your own changes on top of the clean PR branch without disturbing the
+full starter workspace:
+
+```bash
+git worktree add .worktrees/pr-ready pr-ready
+cd .worktrees/pr-ready
+# make your game changes here, commit, and push
+git push
+```
+
 ## Start your own version
 
 ```bash
