@@ -1,0 +1,13 @@
+HTTP/2 200 
+date: Wed, 16 Dec 2026 00:44:50 GMT
+content-type: application/manifest+json
+content-length: 547
+cf-cache-status: HIT
+cache-control: no-cache
+etag: "c7d0054b561bfb86918cc4b4602704a9"
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=E5jXjE6uYCL7kxqNrfdKXI%2B%2FIyuhsBSjsLTOoYKpUiYKOs1Nw55H4yNQ9o8lVQERYTrKYHrL6iatslFtcRSFPGQ22eqRmixGlRYQNiRBISs8BWCh1QlSodIwcVc8Ssk07VszygYVT%2BYdM0fGtjP1Jm%2BhnQ%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a6a9a97089d57e32-SIN
+alt-svc: h3=":443"; ma=86400
+

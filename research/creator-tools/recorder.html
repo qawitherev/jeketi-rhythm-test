@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Chart Editor — JKT48 Rhythm</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ---------- setup screen additions ---------- */
+    #chart-status { font-size: 13px; opacity: .8; margin: 6px 2px 0; min-height: 1.2em; }
+    .rec-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .rec-actions button { flex: 1 1 200px; }
+    #edit-btn {
+      padding: 14px 20px; border: none; border-radius: 12px; font-weight: 700; font-size: 15px;
+      background: linear-gradient(#ff7ab5, #ff4f9a); color: #fff; cursor: pointer;
+    }
+    #edit-btn:disabled { opacity: .4; cursor: not-allowed; }
+    #restore-banner {
+      display: none; margin: 0 auto 14px; max-width: 560px; padding: 10px 14px; border-radius: 12px;
+      background: rgba(255, 225, 77, .12); border: 1px solid rgba(255, 225, 77, .45); font-size: 13px;
+    }
+    #restore-banner button { margin: 8px 6px 0 0; padding: 6px 12px; border-radius: 8px; border: 0; cursor: pointer; }
+
+    /* ---------- editor screen ---------- */
+    #editor-screen {
+      position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column;
+      background: #0d0b14; color: #f3eef8; font: 13px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-user-select: none; user-select: none;
+    }
+    #editor-screen *, #editor-screen *::before, #editor-screen *::after { box-sizing: border-box; }
+    #editor-screen button {
+      background: #2a2335; color: #f3eef8; border: 1px solid rgba(255,255,255,.14); border-radius: 8px;
+      padding: 6px 10px; font: inherit; cursor: pointer; white-space: nowrap;
+    }
+    #editor-screen button:hover:not(:disabled) { background: #3a3049; }
+    #editor-screen button:disabled { opacity: .35; cursor: default; }
+    #editor-screen button.active { background: #ff4f9a; border-color: #ff4f9a; color: #fff; }
+    #editor-screen button.ed-primary { background: linear-gradient(#ff7ab5, #ff4f9a); border-color: #ff4f9a; color: #fff; font-weight: 700; }
+    #editor-screen button.armed { background: #e0203f; border-color: #ff7a8f; color: #fff; animation: ed-pulse 1s infinite; }
+    @keyframes ed-pulse { 50% { box-shadow: 0 0 0 4px rgba(224,32,63,.35); } }
+    #editor-screen input[type=number], #editor-screen select {
+      background: #1b1626; color: #f3eef8; border: 1px solid rgba(255,255,255,.18); border-radius: 6px;
+      padding: 4px 6px; font: inherit; width: 100%;
+    }
+    #editor-screen input[type=number] { -webkit-user-select: text; user-select: text; }
+    #editor-screen label { display: flex; align-items: center; gap: 6px; }
+
+    .ed-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 10px;
+      background: #17131f; border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .ed-group { display: flex; align-items: center; gap: 6px; }
+    .ed-group + .ed-group { padding-left: 12px; border-left: 1px solid rgba(255,255,255,.1); }
+    .ed-title { font-weight: 700; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ed-spacer { flex: 1; }
+    #ed-speed { width: auto; }
+    #ed-zoom { width: 90px; }
+    #ed-side-toggle { display: none; }
+
+    .ed-main { flex: 1; min-height: 0; display: flex; position: relative; }
+    .ed-stage { flex: 1; min-width: 0; min-height: 0; position: relative; overflow: hidden; }
+    #ed-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+    #ed-toast {
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%); padding: 8px 14px; border-radius: 999px;
+      background: rgba(30,24,42,.95); border: 1px solid rgba(255,255,255,.2); opacity: 0; pointer-events: none;
+      transition: opacity .2s; max-width: 90%; text-align: center;
+    }
+    #ed-toast.show { opacity: 1; }
+
+    .ed-side {
+      width: 280px; flex: none; overflow-y: auto; background: #17131f; border-left: 1px solid rgba(255,255,255,.1);
+      padding: 10px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .ed-panel h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; display: flex; justify-content: space-between; }
+    .ed-panel h3 span { text-transform: none; letter-spacing: 0; color: #ffe14d; }
+    .ed-fields { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .ed-fields label { flex-direction: column; align-items: stretch; gap: 2px; font-size: 11px; opacity: .9; }
+    .ed-btnrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .ed-row { display: flex; gap: 6px; align-items: center; }
+    .ed-row input { flex: 1; }
+    .ed-stats div { display: flex; justify-content: space-between; padding: 1px 0; }
+    .ed-stats b { font-weight: 600; }
+    #ed-warn { display: flex; flex-direction: column; gap: 4px; max-height: 220px; overflow-y: auto; }
+    #ed-warn .ed-warn-item { text-align: left; font-size: 12px; padding: 4px 8px; border-color: rgba(255,59,59,.5); white-space: normal; }
+    .ed-hint { font-size: 12px; opacity: .65; }
+    .ed-keys { font-size: 12px; line-height: 1.7; opacity: .85; }
+    .ed-keys kbd { background: #2a2335; border: 1px solid rgba(255,255,255,.2); border-radius: 4px; padding: 0 5px; font: inherit; font-size: 11px; }
+    details summary { cursor: pointer; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+
+    .ed-transport {
+      display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: #17131f;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+    #editor-screen #ed-play { width: 44px; height: 44px; border-radius: 50%; font-size: 18px; padding: 0; background: #ff4f9a; border-color: #ff4f9a; }
+    #ed-time, #ed-total { font-variant-numeric: tabular-nums; min-width: 64px; }
+    #ed-overview { flex: 1; min-width: 0; height: 44px; border-radius: 8px; cursor: pointer; display: block; touch-action: none; }
+
+    @media (max-width: 860px) {
+      #ed-side-toggle { display: inline-block; }
+      .ed-side { position: absolute; right: 0; top: 0; bottom: 0; z-index: 5; width: min(300px, 86vw); transform: translateX(100%); transition: transform .2s; }
+      #editor-screen.side-open .ed-side { transform: none; }
+      .ed-group + .ed-group { padding-left: 0; border-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================ -->
+  <!-- SETUP SCREEN -->
+  <!-- ============================================ -->
+  <div id="setup-screen">
+    <div class="rec-header">
+      <a href="index.html" class="menu-link">◀ Back to game</a>
+      <h1>Chart Editor</h1>
+      <p class="rec-subtitle">Record a new chart, or open an existing one and fix it</p>
+    </div>
+
+    <div id="restore-banner">
+      <div id="restore-text"></div>
+      <button id="restore-btn">↩ Restore</button>
+      <button id="restore-discard">Discard</button>
+    </div>
+
+    <div class="rec-form">
+      <label class="rec-file">
+        <span class="rec-file-label">🎵 Choose audio file (.mp3)</span>
+        <input type="file" id="audio-file" accept="audio/*">
+      </label>
+
+      <label class="rec-file">
+        <span class="rec-file-label">📄 Open existing chart (.js) — optional</span>
+        <input type="file" id="chart-file" accept=".js,.json,.txt">
+      </label>
+      <div id="chart-status">No chart loaded — you will start from an empty chart.</div>
+
+      <div class="rec-meta">
+        <div class="rec-field">
+          <label>Song title</label>
+          <input type="text" id="song-title" placeholder="e.g. Ayo Senyumlah">
+        </div>
+        <div class="rec-field">
+          <label>Artist</label>
+          <input type="text" id="song-artist" placeholder="JKT48" value="JKT48">
+        </div>
+        <div class="rec-field">
+          <label>Audio filename (in music/ folder)</label>
+          <input type="text" id="song-filename" placeholder="e.g. ayo_senyumlah.mp3">
+        </div>
+        <div class="rec-field">
+          <label>Team (limits equipped cards)</label>
+          <select id="song-team">
+            <option value="none">None (null) — all members</option>
+            <option value="dream">Dream</option>
+            <option value="love">Love</option>
+            <option value="passion">Passion</option>
+          </select>
+        </div>
+        <div class="rec-field">
+          <label>Only members — optional (comma separated)</label>
+          <input type="text" id="song-only" placeholder="e.g. fiony, christy, freya">
+        </div>
+        <div class="rec-field">
+          <label>Cover filename (in images/ folder) — optional</label>
+          <input type="text" id="song-cover" placeholder="default: song id + .webp">
+        </div>
+      </div>
+
+      <div class="rec-actions">
+        <button id="edit-btn" disabled>✏ OPEN EDITOR</button>
+        <button id="rec-btn" disabled>🎙 START RECORDING</button>
+      </div>
+    </div>
+
+    <div class="rec-tips">
+      <strong>Tips</strong>
+      <ul>
+        <li>You can also <strong>drag and drop</strong> the .mp3 and the chart .js onto this page.</li>
+        <li><strong>START RECORDING</strong> records on top of the loaded chart (or a new one) after a 3-second count-in.</li>
+        <li>Your work is <strong>auto-saved</strong> in this browser until you export it.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- EDITOR SCREEN -->
+  <!-- ============================================ -->
+  <div id="editor-screen" style="display: none">
+    <div class="ed-toolbar">
+      <button id="ed-back" title="Back to setup">◀ Setup</button>
+      <div class="ed-title" id="ed-title"></div>
+
+      <div class="ed-group">
+        <button id="tool-select" class="active" title="Select / move (V)">⬚ Select</button>
+        <button id="tool-draw" title="Draw notes (B) — drag up for a hold">✏ Draw</button>
+        <label title="Magnet: notes snap to the start/end of neighbouring notes and the playhead while you move, resize or draw (S). Hold Alt to ignore snap for one drag."><input type="checkbox" id="opt-snap"> Snap</label>
+        <button id="tool-ahead" title="Select every note in front of the playhead (A)">⇥ Select ahead</button>
+      </div>
+
+      <div class="ed-group">
+        <button id="ed-undo" title="Undo (Ctrl+Z)">↶</button>
+        <button id="ed-redo" title="Redo (Ctrl+Y)">↷</button>
+      </div>
+
+      <div class="ed-group">
+        <button id="ed-rec" title="Arm recording (R) — then D F J K / Space record notes while playing">● REC</button>
+        <label title="3-second count-in before recording starts"><input type="checkbox" id="opt-countin"> Count-in</label>
+      </div>
+
+      <div class="ed-group">
+        <label>Speed
+          <select id="ed-speed">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="0.75">0.75×</option>
+            <option value="1" selected>1×</option>
+          </select>
+        </label>
+        <label>Zoom <input type="range" id="ed-zoom" min="0.05" max="1.6" step="0.01" value="0.35"></label>
+      </div>
+
+      <div class="ed-group">
+        <label><input type="checkbox" id="opt-hitsound"> Hit sounds</label>
+        <label><input type="checkbox" id="opt-waveform"> Waveform</label>
+        <label title="Flip the mouse-wheel direction"><input type="checkbox" id="opt-invert"> Invert scroll</label>
+      </div>
+
+      <div class="ed-spacer"></div>
+      <button id="ed-side-toggle">☰ Panel</button>
+      <button id="ed-export" class="ed-primary" title="Export (Ctrl+S)">💾 Export</button>
+    </div>
+
+    <div class="ed-main">
+      <div class="ed-stage" id="ed-stage">
+        <canvas id="ed-canvas"></canvas>
+        <div id="ed-toast"></div>
+      </div>
+
+      <aside class="ed-side" id="ed-side">
+        <section class="ed-panel">
+          <h3>Selection <span id="sel-info">none</span></h3>
+          <div class="ed-fields">
+            <label>Time (ms) <input type="number" id="in-time" min="0" step="1" disabled></label>
+            <label>Lane
+              <select id="in-lane" disabled>
+                <option value="0">D</option><option value="1">F</option><option value="2">J</option><option value="3">K</option>
+              </select>
+            </label>
+            <label>Hold (ms) <input type="number" id="in-dur" min="0" step="10" disabled></label>
+          </div>
+          <div class="ed-btnrow">
+            <button id="btn-delete" title="Delete (Del)">🗑 Delete</button>
+            <button id="btn-mirror" title="Flip lanes: D↔K, F↔J (M)">⇋ Mirror</button>
+            <button id="btn-shuffle" title="Random lanes for the selected notes">🔀 Shuffle</button>
+            <button id="btn-tap" title="Turn selected holds into taps">● To tap</button>
+          </div>
+        </section>
+
+        <section class="ed-panel">
+          <h3>Shift timing</h3>
+          <div class="ed-row">
+            <input type="number" id="in-shift" value="0" step="10" title="Milliseconds (negative = earlier)">
+            <button id="btn-shift">Shift</button>
+          </div>
+          <div class="ed-hint">Moves the selected notes, or the whole chart if nothing is selected. Negative = earlier.</div>
+        </section>
+
+        <section class="ed-panel">
+          <h3>Recording offset</h3>
+          <div class="ed-row">
+            <input type="number" id="in-recoffset" value="0" step="5">
+            <span>ms</span>
+          </div>
+          <div class="ed-hint">If your recorded notes land late, enter a negative number (e.g. -60).</div>
+        </section>
+
+        <section class="ed-panel">
+          <h3>Chart stats</h3>
+          <div class="ed-stats" id="ed-stats"></div>
+        </section>
+
+        <section class="ed-panel">
+          <h3>Warnings</h3>
+          <div id="ed-warn"></div>
+        </section>
+
+        <section class="ed-panel">
+          <details>
+            <summary>Shortcuts</summary>
+            <div class="ed-keys">
+              <kbd>Space</kbd> / <kbd>Enter</kbd> play / pause<br>
+              <kbd>R</kbd> arm recording · <kbd>D F J K</kbd> / <kbd>Space</kbd> record<br>
+              <kbd>V</kbd> select · <kbd>B</kbd> draw · <kbd>S</kbd> snap on/off (hold <kbd>Alt</kbd> while dragging to ignore snap)<br>
+              Click note = select · drag = move · drag a hold's top edge = resize<br>
+              Drag empty space = box select · <kbd>Shift</kbd>+click = add to selection<br>
+              Double-click empty lane = add note · right-click note = delete<br>
+              <kbd>Del</kbd> delete · <kbd>M</kbd> mirror<br>
+              <kbd>A</kbd> select all notes ahead of the playhead<br>
+              <kbd>←</kbd><kbd>→</kbd> move selection between lanes (or seek 1s)<br>
+              <kbd>↑</kbd><kbd>↓</kbd> nudge 10 ms (<kbd>Shift</kbd> = 1 ms)<br>
+              <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd> undo / redo<br>
+              <kbd>Ctrl</kbd>+<kbd>A</kbd> / <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd> select all / copy / cut / paste at playhead<br>
+              Mouse wheel = scroll time · <kbd>Ctrl</kbd>+wheel or <kbd>+</kbd><kbd>-</kbd> = zoom<br>
+              <kbd>Home</kbd> / <kbd>End</kbd> jump to start / end · <kbd>Ctrl</kbd>+<kbd>S</kbd> export
+            </div>
+          </details>
+        </section>
+      </aside>
+    </div>
+
+    <div class="ed-transport">
+      <button id="ed-play" title="Play / pause (Space)">▶</button>
+      <span id="ed-time">0:00.0</span>
+      <canvas id="ed-overview"></canvas>
+      <span id="ed-total">0:00</span>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- EXPORT SCREEN -->
+  <!-- ============================================ -->
+  <div id="export-screen" style="display: none">
+    <div class="export-card">
+      <h2>✅ Ready to export</h2>
+      <p id="export-info" class="export-info"></p>
+
+      <div class="export-step">
+        <div class="export-step-num">1</div>
+        <div class="export-step-body">
+          <div class="export-step-title">Download the chart file</div>
+          <button id="download-chart" class="primary-btn">⬇ Download <span id="chart-filename">chart.js</span></button>
+        </div>
+      </div>
+
+      <div class="export-step">
+        <div class="export-step-num">2</div>
+        <div class="export-step-body">
+          <div class="export-step-title">Put it in your game folder (replace the old chart)</div>
+          <div class="export-move">
+            <code id="move-chart">chart.js</code> → <code>charts/<span id="chart-id">song</span>.js</code><br>
+            <code id="move-audio">audio.mp3</code> → <code>music/<span id="audio-name">song.mp3</span></code> (only for new songs)
+          </div>
+        </div>
+      </div>
+
+      <div class="export-step">
+        <div class="export-step-num">3</div>
+        <div class="export-step-body">
+          <div class="export-step-title">New songs only: paste this into songs.js (edit it first if you like)</div>
+          <pre id="manifest-output"></pre>
+          <button id="copy-manifest" class="secondary-btn">📋 Copy to clipboard</button>
+        </div>
+      </div>
+
+      <div class="export-actions">
+        <button id="back-editor" class="primary-btn">✏ Back to editor</button>
+        <a href="index.html" class="secondary-btn">▶ Go to Game</a>
+        <button id="new-recording" class="secondary-btn">+ New chart</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="music" preload="auto"></audio>
+
+  <script src="recorder.js"></script>
+</body>
+</html>

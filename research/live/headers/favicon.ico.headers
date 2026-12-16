@@ -1,0 +1,13 @@
+HTTP/2 200 
+date: Wed, 16 Dec 2026 00:44:50 GMT
+content-type: image/vnd.microsoft.icon
+content-length: 7294
+cf-cache-status: HIT
+cache-control: public, max-age=0, must-revalidate
+etag: "29f3b152b1c67cb4f15824a98ee9e2e6"
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=%2BfdW6bBOhX88%2BWJgxOBPgeoNjN4Z%2BQM21i8xRR4Px9GngLi9jCVQ7Bw8TJmRt1CGMplqXI7hj97DHtg9r33i4CmhBL%2FmwKL1Ls5tti4pTqKkzCFZHI%2B%2Bczh0okNF4tNceaqVD8%2BFnqWc6gQ%2Bj%2F0gdpgKjw%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a6a9a9719c69fd93-SIN
+alt-svc: h3=":443"; ma=86400
+

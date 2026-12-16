@@ -1,0 +1,103 @@
+{
+  "tool": "rea-agents@7.1.0",
+  "operation": "analyze_javascript_application",
+  "evidence_id": "ev_d643b39dd2ce9eb9935aab6320d3df8c3f146b23d37c2a45f279b9da48cfe277",
+  "subject": {
+    "identity": {
+      "kind": "file",
+      "sha256": "23e0e97ef5fdea0f9501d2e919bba2100f90881ef81dda4b0e3944f78287f07e",
+      "selection": null,
+      "format": "directory",
+      "architecture": null
+    },
+    "name": "site",
+    "local_path": "/Users/abdulqawi/Documents/jeketi-rythm-rea/research/live/site"
+  },
+  "statistics": {
+    "relevant_files": 112,
+    "nested_asar_containers": 0,
+    "text_bytes_read": 3540578,
+    "invalid_utf8_files": 0,
+    "parsed_javascript_files": 111,
+    "skipped_javascript_files": 0,
+    "visited_ast_nodes": 582629,
+    "findings": 81,
+    "modules": 0,
+    "parse_failures": 0
+  },
+  "coverage": {
+    "status": "partial",
+    "retained_nodes": 48286,
+    "retained_relations": 44923,
+    "limitations": [
+      "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+      "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+      "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+      "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+      "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+      "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+      "game.html has 6 inline JavaScript bodies starting at lines 6, 23, 27, 31, 113, 123 that were not analyzed; endpoints, storage, imports and other facts in them are absent from the evidence."
+    ]
+  },
+  "requests": [
+    {
+      "module": "sw.js",
+      "line": 131,
+      "method": "fetch"
+    },
+    {
+      "module": "clock.js",
+      "line": 18,
+      "method": "fetch"
+    },
+    {
+      "module": "sw.js",
+      "line": 49,
+      "method": "fetch"
+    },
+    {
+      "module": "leaderboard.js",
+      "line": 1149,
+      "method": "fetch"
+    },
+    {
+      "module": "sw.js",
+      "line": 157,
+      "method": "fetch"
+    },
+    {
+      "module": "sw.js",
+      "line": 152,
+      "method": "fetch"
+    },
+    {
+      "module": "sw.js",
+      "line": 149,
+      "method": "fetch"
+    },
+    {
+      "module": "downloader.js",
+      "line": 129,
+      "method": "fetch"
+    },
+    {
+      "module": "sw.js",
+      "line": 79,
+      "method": "fetch"
+    },
+    {
+      "module": "updater.js",
+      "line": 58,
+      "method": "fetch"
+    }
+  ],
+  "limitations": [
+    "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+    "Graph coverage is incomplete; unavailable facts remain explicit and must not be read as absence.",
+    "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+    "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+    "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+    "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code.",
+    "game.html has 6 inline JavaScript bodies starting at lines 6, 23, 27, 31, 113, 123 that were not analyzed; endpoints, storage, imports and other facts in them are absent from the evidence."
+  ]
+}

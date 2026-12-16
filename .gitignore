@@ -1,0 +1,7 @@
+.DS_Store
+.npm-cache/
+node_modules/
+artifacts/
+research/creator-repo-history/
+.rea-install-result.json
+.rea-install-stderr.log

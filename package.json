@@ -1,0 +1,20 @@
+{
+  "name": "jeketi-rhythm-local-rea",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Runnable local reverse-engineered snapshot of JEKETI RHYTHM v1.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs --port 4173",
+    "verify": "node tests/static.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test": "node tests/static.mjs",
+    "build:app": "node tools/make-local-app.mjs",
+    "capture:list": "node tools/build-asset-list.mjs research/live/site research/asset-paths.json",
+    "capture:assets": "node tools/fetch-assets.mjs --root research/live/site --list research/asset-paths.json --out research/asset-manifest.json",
+    "capture:fonts": "node tools/fetch-google-fonts.mjs"
+  }
+}
