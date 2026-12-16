@@ -3,6 +3,13 @@
 A runnable local copy of **JEKETI RHYTHM v1.0**, captured from the public page at
 <https://jeketi-rhythm.web.id/game?v=1.0> on 16 Dec 2026.
 
+**Git fork:** <https://github.com/qawitherev/jeketi-rhythm-test>. The fork's
+`main` is the untouched upstream source; the runnable baseline is on the
+[`local-starter`](https://github.com/qawitherev/jeketi-rhythm-test/tree/local-starter)
+branch and in the local `starter` branch. See
+[`docs/GIT_SETUP.md`](docs/GIT_SETUP.md) for remotes, branch layout and how to
+start your own variant.
+
 The game is a static, browser-only PWA written in plain JavaScript. There is no
 WebAssembly, transport encryption layer, or packed/obfuscated bundle to unpack.
 The original 17 scripts, 7 stylesheets, 94 charts, 94 OGG tracks, artwork and
@@ -98,6 +105,7 @@ What is intentionally **not** claimed:
 | [`docs/REVERSE_ENGINEERING.md`](docs/REVERSE_ENGINEERING.md) | Architecture, formulas, flow and extension notes |
 | [`docs/HOW_TIMING_WAS_MADE.md`](docs/HOW_TIMING_WAS_MADE.md) | Evidence for the creator's chart-recording/editing workflow |
 | [`docs/CHANGES_FROM_LIVE.md`](docs/CHANGES_FROM_LIVE.md) | Exact local-only differences from the live page |
+| [`docs/GIT_SETUP.md`](docs/GIT_SETUP.md) | Fork URL, local branches, remotes and next-step workflow |
 | [`tools/`](tools) | Asset inventory/fetch, font capture, and deterministic app builder |
 | [`tests/`](tests) | Static and browser checks |
 
