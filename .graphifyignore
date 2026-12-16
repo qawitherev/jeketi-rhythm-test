@@ -1,0 +1,12 @@
+# Generated, archival, or non-source content.
+# The graph covers the active engine, server, tests and tools.
+.git/
+.npm-cache/
+.uv-cache/
+artifacts/
+graphify-out/
+research/
+app/music/
+app/images/
+app/charts/
+app/fonts/

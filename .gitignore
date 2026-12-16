@@ -2,7 +2,9 @@
 .npm-cache/
 node_modules/
 artifacts/
+graphify-out/
 research/creator-repo-history/
 .worktrees/
+.uv-cache/
 .rea-install-result.json
 .rea-install-stderr.log

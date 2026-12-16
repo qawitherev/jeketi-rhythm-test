@@ -90,6 +90,15 @@ What is intentionally **not** claimed:
 - Online leaderboard submission/claim is deliberately disabled in this local
   copy (see below).
 
+## Code graph (Graphify)
+
+The `graphify` skill is installed globally, and a ready code-only graph lives in
+`graphify-out/` (ignored by Git): **816 nodes, 1,581 edges, 42 communities**
+across 25 source files, with zero LLM token cost. In a new session, start with
+`graphify-out/GRAPH_REPORT.md` or `graphify query "…"` instead of reading every
+source file. See [`docs/GRAPHIFY.md`](docs/GRAPHIFY.md) for scope and refresh
+commands.
+
 ## What is in the workspace
 
 | Path | Purpose |
@@ -106,6 +115,7 @@ What is intentionally **not** claimed:
 | [`docs/HOW_TIMING_WAS_MADE.md`](docs/HOW_TIMING_WAS_MADE.md) | Evidence for the creator's chart-recording/editing workflow |
 | [`docs/CHANGES_FROM_LIVE.md`](docs/CHANGES_FROM_LIVE.md) | Exact local-only differences from the live page |
 | [`docs/GIT_SETUP.md`](docs/GIT_SETUP.md) | Fork URL, local branches, remotes and next-step workflow |
+| [`docs/GRAPHIFY.md`](docs/GRAPHIFY.md) | Installed code-graph tooling, graph scope and query commands |
 | [`tools/`](tools) | Asset inventory/fetch, font capture, and deterministic app builder |
 | [`tests/`](tests) | Static and browser checks |
 
