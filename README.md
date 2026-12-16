@@ -6,7 +6,7 @@ A runnable local copy of **JEKETI RHYTHM v1.0**, captured from the public page a
 **Git fork:** <https://github.com/qawitherev/jeketi-rhythm-test>. The fork's
 `main` is the untouched upstream source; the runnable baseline is on the
 [`local-starter`](https://github.com/qawitherev/jeketi-rhythm-test/tree/local-starter)
-branch and in the local `starter` branch. See
+branch of the fork and as the local `local-starter` branch. See
 [`docs/GIT_SETUP.md`](docs/GIT_SETUP.md) for remotes, branch layout and how to
 start your own variant.
 

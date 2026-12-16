@@ -26,7 +26,7 @@ upstream history; use `local-starter` when you want this runnable version.
 
 The workspace root is now a Git repository:
 
-- current branch: `starter` (tracks `origin/local-starter`);
+- current branch: `local-starter` (tracks `origin/local-starter`);
 - `origin` → `https://github.com/qawitherev/jeketi-rhythm-test.git`;
 - `upstream` → `https://github.com/bayunuratmaja13/jeketi-rhythm-test.git`;
 - initial commit: `92126be6039e27f73888dcfb61be4bbadaba43d8`;
